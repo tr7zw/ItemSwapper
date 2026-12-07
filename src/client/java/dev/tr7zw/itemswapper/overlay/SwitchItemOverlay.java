@@ -1,61 +1,26 @@
 package dev.tr7zw.itemswapper.overlay;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-
-import static dev.tr7zw.transition.mc.GeneralUtil.getResourceLocation;
-import dev.tr7zw.itemswapper.ItemSwapperSharedMod;
-import dev.tr7zw.itemswapper.ItemSwapperUI;
-import dev.tr7zw.itemswapper.api.client.ContainerProvider;
-import dev.tr7zw.itemswapper.compat.ControlifySupport;
-import dev.tr7zw.itemswapper.compat.ViveCraftSupport;
+import dev.tr7zw.itemswapper.*;
+import dev.tr7zw.itemswapper.api.client.*;
+import dev.tr7zw.itemswapper.compat.*;
 import dev.tr7zw.itemswapper.config.*;
-import dev.tr7zw.itemswapper.manager.ClientProviderManager;
-import dev.tr7zw.itemswapper.manager.ItemGroupManager.ContainerPage;
-import dev.tr7zw.itemswapper.manager.ItemGroupManager.InventoryPage;
-import dev.tr7zw.itemswapper.manager.ItemGroupManager.ItemGroupPage;
-import dev.tr7zw.itemswapper.manager.ItemGroupManager.ListPage;
-import dev.tr7zw.itemswapper.manager.ItemGroupManager.NoPage;
-import dev.tr7zw.itemswapper.manager.ItemGroupManager.Page;
-import dev.tr7zw.itemswapper.manager.ItemGroupManager.TexturePage;
-import dev.tr7zw.itemswapper.manager.itemgroups.ItemGroup;
-import dev.tr7zw.itemswapper.manager.itemgroups.ItemList;
-import dev.tr7zw.itemswapper.manager.itemgroups.Shortcut;
-import dev.tr7zw.itemswapper.manager.shortcuts.BackShortcut;
-import dev.tr7zw.itemswapper.manager.shortcuts.BlockColorShortcut;
-import dev.tr7zw.itemswapper.manager.shortcuts.ClearCurrentSlotShortcut;
-import dev.tr7zw.itemswapper.manager.shortcuts.LastItemShortcut;
-import dev.tr7zw.itemswapper.manager.shortcuts.LinkShortcut;
-import dev.tr7zw.itemswapper.manager.shortcuts.OpenInventoryShortcut;
-import dev.tr7zw.itemswapper.manager.shortcuts.RestockShortcut;
-import dev.tr7zw.itemswapper.overlay.logic.BlockListWidget;
-import dev.tr7zw.itemswapper.overlay.logic.ContainerWidget;
-import dev.tr7zw.itemswapper.overlay.logic.GuiSelectionHandler;
-import dev.tr7zw.itemswapper.overlay.logic.GuiWidget;
-import dev.tr7zw.itemswapper.overlay.logic.HotbarWidget;
-import dev.tr7zw.itemswapper.overlay.logic.InventoryWidget;
-import dev.tr7zw.itemswapper.overlay.logic.ListContentWidget;
-import dev.tr7zw.itemswapper.overlay.logic.PaletteWidget;
-import dev.tr7zw.itemswapper.overlay.logic.ShortcutListWidget;
+import dev.tr7zw.itemswapper.manager.*;
+import dev.tr7zw.itemswapper.manager.ItemGroupManager.*;
+import dev.tr7zw.itemswapper.manager.itemgroups.*;
+import dev.tr7zw.itemswapper.manager.shortcuts.*;
+import dev.tr7zw.itemswapper.overlay.logic.*;
+import dev.tr7zw.itemswapper.util.ColorUtil.*;
 import dev.tr7zw.itemswapper.util.*;
-import dev.tr7zw.itemswapper.util.ColorUtil.UnpackedColor;
 import dev.tr7zw.transition.config.*;
 import dev.tr7zw.transition.mc.*;
-import dev.tr7zw.trender.gui.client.RenderContext;
-import lombok.Getter;
-import lombok.Setter;
-import net.minecraft.client.Minecraft;
-import net.minecraft.world.item.ItemStack;
+import dev.tr7zw.trender.gui.client.*;
+import lombok.*;
+import net.minecraft.client.*;
+import net.minecraft.world.item.*;
 
-//? if >= 1.20.0 {
+import java.util.*;
 
-import net.minecraft.client.gui.GuiGraphicsExtractor;
-
-//? } else {
-/*
-import com.mojang.blaze3d.vertex.PoseStack;
-*///? }
+import static dev.tr7zw.transition.mc.GeneralUtil.*;
 
 public class SwitchItemOverlay extends ItemSwapperUIAbstractInput {
 
@@ -224,26 +189,7 @@ public class SwitchItemOverlay extends ItemSwapperUIAbstractInput {
     }
 
     @Override
-            //? if >= 26.4 {
-    public void extractRenderState(GuiGraphicsExtractor graphics) {
-        RenderContext renderContext = new RenderContext(graphics);
-        int mouseX = renderContext.getGuiGraphics().mouseX();
-        int mouseY = renderContext.getGuiGraphics().mouseY();
-        //? } else if >= 26.1 {
-    /*
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float f) {
-        RenderContext renderContext = new RenderContext(graphics);
-
-     */
-        //? } else if >= 1.20.0 {
-
-        /*public void render(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float f) {
-        RenderContext renderContext = new RenderContext(graphics);
-        *///? } else {
-        /*
-            public void render(PoseStack pose, int mouseX, int mouseY, float f) {
-        RenderContext renderContext = new RenderContext(this, pose);
-        *///? }
+    public void onRender(RenderContext renderContext, int mouseX, int mouseY, float partialTicks) {
         int originX = minecraft.getWindow().getGuiScaledWidth() / 2 + globalXOffset;
         int originY = minecraft.getWindow().getGuiScaledHeight() / 2 + globalYOffset;
 
