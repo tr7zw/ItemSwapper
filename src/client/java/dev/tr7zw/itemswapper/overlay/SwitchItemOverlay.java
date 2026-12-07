@@ -224,10 +224,17 @@ public class SwitchItemOverlay extends ItemSwapperUIAbstractInput {
     }
 
     @Override
-    //? if >= 26.1 {
-
+            //? if >= 26.4 {
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        RenderContext renderContext = new RenderContext(graphics);
+        int mouseX = renderContext.getGuiGraphics().mouseX();
+        int mouseY = renderContext.getGuiGraphics().mouseY();
+        //? } else if >= 26.1 {
+    /*
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float f) {
         RenderContext renderContext = new RenderContext(graphics);
+
+     */
         //? } else if >= 1.20.0 {
 
         /*public void render(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float f) {
