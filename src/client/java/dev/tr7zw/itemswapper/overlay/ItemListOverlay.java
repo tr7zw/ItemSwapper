@@ -22,7 +22,6 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.*;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -70,21 +69,8 @@ public class ItemListOverlay extends ItemSwapperUIAbstractInput {
     }
 
     @Override
-    //? if >= 26.1 {
-
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float f) {
-        RenderContext renderContext = new RenderContext(graphics);
-        //? } else if >= 1.20.0 {
-
-        /*public void render(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float f) {
-        RenderContext renderContext = new RenderContext(graphics);
-        *///? } else {
-        /*
-            public void render(PoseStack pose, int mouseX, int mouseY, float f) {
-        RenderContext renderContext = new RenderContext(this, pose);
-        *///? }
-           //        com.mojang.blaze3d.systems.RenderSystem.enableBlend();
-           //? if < 1.21.6 {
+    public void onRender(RenderContext renderContext, int mouseX, int mouseY, float partialTicks) {
+        //? if < 1.21.6 {
 
         /*com.mojang.blaze3d.systems.RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
         *///? }
@@ -131,14 +117,14 @@ public class ItemListOverlay extends ItemSwapperUIAbstractInput {
     @Override
     public void handleInput(double x, double y) {
         selectY -= y;
-        selectY = Mth.clamp(selectY, 0, entries.size() * entrySize - 1);
+        selectY = Math.clamp(selectY, 0, entries.size() * entrySize - 1);
         refreshList();
     }
 
     @Override
     public void onScroll(double signum) {
         selectY += signum * entrySize;
-        selectY = Mth.clamp(selectY, 0, entries.size() * entrySize - 1);
+        selectY = Math.clamp(selectY, 0, entries.size() * entrySize - 1);
         refreshList();
     }
 
@@ -156,7 +142,7 @@ public class ItemListOverlay extends ItemSwapperUIAbstractInput {
                 }
             }
         }
-        selectY = Mth.clamp(selectY, 0, entries.size() * entrySize - 1);
+        selectY = Math.clamp(selectY, 0, entries.size() * entrySize - 1);
         selectedEntry = (int) (selectY / entrySize);
     }
 

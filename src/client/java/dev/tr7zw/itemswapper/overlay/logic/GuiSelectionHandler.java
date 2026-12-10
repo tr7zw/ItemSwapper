@@ -33,8 +33,8 @@ public class GuiSelectionHandler {
         } else {
             cursorX += x;
             cursorY += y;
-            cursorX = Mth.clamp(cursorX, -limitX, limitX);
-            cursorY = Mth.clamp(cursorY, -limitY, limitY);
+            cursorX = Math.clamp(cursorX, -limitX, limitX);
+            cursorY = Math.clamp(cursorY, -limitY, limitY);
         }
         updateSelection();
     }

@@ -42,7 +42,6 @@ import dev.tr7zw.itemswapper.overlay.logic.ListContentWidget;
 import dev.tr7zw.itemswapper.overlay.logic.PaletteWidget;
 import dev.tr7zw.itemswapper.overlay.logic.ShortcutListWidget;
 import dev.tr7zw.itemswapper.util.*;
-import dev.tr7zw.itemswapper.util.ColorUtil.UnpackedColor;
 import dev.tr7zw.transition.config.*;
 import dev.tr7zw.transition.loader.networking.*;
 import dev.tr7zw.transition.mc.*;
@@ -53,14 +52,9 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
-//? if >= 1.20.0 {
+import java.util.*;
 
-import net.minecraft.client.gui.GuiGraphicsExtractor;
-
-//? } else {
-/*
-import com.mojang.blaze3d.vertex.PoseStack;
-*///? }
+import static dev.tr7zw.transition.mc.GeneralUtil.*;
 
 public class SwitchItemOverlay extends ItemSwapperUIAbstractInput {
 
@@ -262,19 +256,7 @@ public class SwitchItemOverlay extends ItemSwapperUIAbstractInput {
     }
 
     @Override
-    //? if >= 26.1 {
-
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float f) {
-        RenderContext renderContext = new RenderContext(graphics);
-        //? } else if >= 1.20.0 {
-
-        /*public void render(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float f) {
-        RenderContext renderContext = new RenderContext(graphics);
-        *///? } else {
-        /*
-            public void render(PoseStack pose, int mouseX, int mouseY, float f) {
-        RenderContext renderContext = new RenderContext(this, pose);
-        *///? }
+    public void onRender(RenderContext renderContext, int mouseX, int mouseY, float partialTicks) {
         int originX = minecraft.getWindow().getGuiScaledWidth() / 2 + globalXOffset;
         int originY = minecraft.getWindow().getGuiScaledHeight() / 2 + globalYOffset;
 
