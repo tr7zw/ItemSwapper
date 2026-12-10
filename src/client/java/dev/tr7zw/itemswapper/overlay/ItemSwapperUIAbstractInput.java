@@ -30,11 +30,23 @@ public abstract class ItemSwapperUIAbstractInput extends AbstractScreen
 
     //? if >= 1.21.10 {
 
+    // Note: wtf, these numbers make no sense
+    //? if >= 26.3 {
+    private final int BUTTON_LEFT = 1;
+    private final int BUTTON_RIGHT = 3;
+    private final int BUTTON_MIDDLE = 2;
+    //? } else {
+    /*
+    private final int BUTTON_LEFT = 0;
+    private final int BUTTON_RIGHT = 1;
+    private final int BUTTON_MIDDLE = 2;
+     *///? }
+
     @Override
     public boolean mouseClicked(net.minecraft.client.input.MouseButtonEvent mouseButtonEvent, boolean bl) {
-        if (mouseButtonEvent.buttonInfo().button() == 0) {
+        if (mouseButtonEvent.buttonInfo().button() == BUTTON_LEFT) {
             ItemSwapperSharedMod.instance.getClientUiManager().onPrimaryClick(this, false);
-        } else if (mouseButtonEvent.buttonInfo().button() == 1 || mouseButtonEvent.buttonInfo().button() == 2) {
+        } else if (mouseButtonEvent.buttonInfo().button() == BUTTON_RIGHT || mouseButtonEvent.buttonInfo().button() == BUTTON_MIDDLE) {
             onSecondaryClick();
         }
         return true;
