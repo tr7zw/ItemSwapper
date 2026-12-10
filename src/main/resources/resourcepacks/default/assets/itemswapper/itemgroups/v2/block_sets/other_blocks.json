@@ -28,6 +28,7 @@
         "minecraft:smooth_sandstone",
         "minecraft:cut_sandstone",
         "minecraft:calcite",
+        "minecraft:polished_calcite",
         "minecraft:diorite",
         "minecraft:polished_diorite",
         "minecraft:quartz_block",
@@ -41,7 +42,8 @@
         "minecraft:end_stone",
         "minecraft:end_stone_bricks",
         "minecraft:purpur_block",
-        "minecraft:purpur_pillar"
+        "minecraft:purpur_pillar",
+        "minecraft:chiseled_soulshale"
     ],
     "shortcuts": [
         {

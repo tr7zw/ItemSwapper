@@ -22,7 +22,13 @@
         "minecraft:prismarine_stairs",
         "minecraft:dark_prismarine_stairs",
         "minecraft:end_stone_brick_stairs",
-        "minecraft:purpur_stairs"
+        "minecraft:purpur_stairs",
+        "minecraft:calcite_stairs",
+        "minecraft:polished_calcite_brick_stairs",
+        "minecraft:polished_calcite_stairs",
+        "minecraft:polished_diorite_stairs",
+        "minecraft:packed_ice_brick_stairs",
+        "minecraft:snow_brick_stairs"
     ],
     "shortcuts": [
         {

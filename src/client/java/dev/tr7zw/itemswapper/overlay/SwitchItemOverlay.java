@@ -161,8 +161,8 @@ public class SwitchItemOverlay extends ItemSwapperUIAbstractInput {
         // No server support means no reply. Open the palette instead of waiting.
         if (configManager.getConfig().disableShulkers
                 || !ItemSwapperSharedMod.instance.getSessionSettings().isEnableShulkers()) {
-            return openPage(ItemSwapperMod.instance.getItemGroupManager().getNextPage(null, new ItemEntry(item, null),
-                    -1));
+            return openPage(
+                    ItemSwapperMod.instance.getItemGroupManager().getNextPage(null, new ItemEntry(item, null), -1));
         }
         pendingContainerItem = item;
         ClientNetworkUtil.sendPacket(new RequestContainerPayload(++containerRequest, slot));

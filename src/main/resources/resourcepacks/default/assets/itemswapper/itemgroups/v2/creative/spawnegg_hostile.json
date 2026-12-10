@@ -5,6 +5,7 @@
     "icon": "minecraft:slime_spawn_egg",
     "items": [
         "minecraft:zombie_spawn_egg",
+        "minecraft:frostbite_spawn_egg",
         "minecraft:skeleton_spawn_egg",
         "minecraft:creeper_spawn_egg",
         "minecraft:spider_spawn_egg",

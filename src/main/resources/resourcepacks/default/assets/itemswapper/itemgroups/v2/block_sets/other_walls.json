@@ -14,7 +14,12 @@
         "minecraft:sandstone_wall",
         "minecraft:diorite_wall",
         "minecraft:prismarine_wall",
-        "minecraft:end_stone_brick_wall"
+        "minecraft:end_stone_brick_wall",
+        "minecraft:calcite_wall",
+        "minecraft:polished_calcite_brick_wall",
+        "minecraft:polished_calcite_wall",
+        "minecraft:packed_ice_brick_wall",
+        "minecraft:snow_brick_wall"
     ],
     "shortcuts": [
         {

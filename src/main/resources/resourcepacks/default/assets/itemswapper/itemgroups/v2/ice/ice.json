@@ -4,11 +4,24 @@
     "displayName": "text.itemswapper.palette.ice.ice",
     "items": [
         "minecraft:ice",
+        "minecraft:brittle_ice",
         "minecraft:packed_ice",
+        "minecraft:packed_ice_bricks",
+        "minecraft:packed_ice_brick_slab",
+        "minecraft:packed_ice_brick_stairs",
+        "minecraft:packed_ice_brick_wall",
+        "minecraft:chiseled_packed_ice",
         "minecraft:blue_ice",
         "minecraft:carved_pumpkin",
         "minecraft:snow_block",
+        "minecraft:snow_bricks",
+        "minecraft:snow_brick_slab",
+        "minecraft:snow_brick_stairs",
+        "minecraft:snow_brick_wall",
         "minecraft:snow",
-        "minecraft:snowball"
+        "minecraft:snowball",
+        "minecraft:ice_ball",
+        "minecraft:ice_crystal",
+        "minecraft:icicle"
     ]
 }
