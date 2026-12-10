@@ -30,25 +30,25 @@ public abstract class ItemSwapperUIAbstractInput extends AbstractScreen
 
     //? if >= 1.21.10 {
 
+    //? if >= 26.3 {
+    private final int BUTTON_LEFT = com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT;
+    private final int BUTTON_RIGHT = com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_RIGHT;
+    private final int BUTTON_MIDDLE = com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_MIDDLE;
+    //? } else {
+    /*
+    private final int BUTTON_LEFT = 0;
+    private final int BUTTON_RIGHT = 1;
+    private final int BUTTON_MIDDLE = 2;
+     *///? }
+
     @Override
     public boolean mouseClicked(net.minecraft.client.input.MouseButtonEvent mouseButtonEvent, boolean bl) {
         int button = mouseButtonEvent.buttonInfo().button();
-        //? if >= 26.3 {
-
-        if (button == com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT) {
+        if (button == BUTTON_LEFT) {
             ItemSwapperSharedMod.instance.getClientUiManager().onPrimaryClick(this, false);
-        } else if (button == com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_RIGHT
-                || button == com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_MIDDLE) {
+        } else if (button == BUTTON_RIGHT || button == BUTTON_MIDDLE) {
             onSecondaryClick();
         }
-        //? } else {
-        /*
-        if (button == 0) {
-            ItemSwapperSharedMod.instance.getClientUiManager().onPrimaryClick(this, false);
-        } else if (button == 1 || button == 2) {
-            onSecondaryClick();
-        }
-        *///? }
         return true;
     }
     //? }
