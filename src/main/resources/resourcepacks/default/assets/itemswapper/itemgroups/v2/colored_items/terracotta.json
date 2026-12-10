@@ -30,22 +30,6 @@
         {
             "type": "link",
             "target": "itemswapper:v2/colored_items/glazed_terracotta"
-        },
-        {
-            "type": "link",
-            "target": "itemswapper:v2/colored_items/powder"
-        },
-        {
-            "type": "link",
-            "target": "itemswapper:v2/colored_items/concrete"
-        },
-        {
-            "type": "link",
-            "target": "itemswapper:v2/colored_items/wool"
-        },
-        {
-            "type": "link",
-            "target": "itemswapper:v2/colored_items/carpets"
         }
     ]
 }

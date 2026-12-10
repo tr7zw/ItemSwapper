@@ -24,11 +24,7 @@
     "shortcuts": [
         {
             "type": "link",
-            "target": "itemswapper:v2/colored_items/terracotta"
-        },
-        {
-            "type": "link",
-            "target": "itemswapper:v2/colored_items/glazed_terracotta"
+            "target": "itemswapper:v2/colored_items/concrete"
         },
         {
             "type": "link",
@@ -36,15 +32,11 @@
         },
         {
             "type": "link",
-            "target": "itemswapper:v2/colored_items/concrete"
+            "target": "itemswapper:v2/colored_items/concrete_slab"
         },
         {
             "type": "link",
-            "target": "itemswapper:v2/colored_items/wool"
-        },
-        {
-            "type": "link",
-            "target": "itemswapper:v2/colored_items/carpets"
+            "target": "itemswapper:v2/colored_items/concrete_stairs"
         }
     ]
 }

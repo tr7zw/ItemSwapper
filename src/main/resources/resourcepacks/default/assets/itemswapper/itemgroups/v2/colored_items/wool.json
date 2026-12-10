@@ -24,39 +24,23 @@
     "shortcuts": [
         {
             "type": "link",
-            "target": "itemswapper:v2/colored_items/terracotta"
-        },
-        {
-            "type": "link",
-            "target": "itemswapper:v2/colored_items/glazed_terracotta"
-        },
-        {
-            "type": "link",
-            "target": "itemswapper:v2/colored_items/powder"
-        },
-        {
-            "type": "link",
-            "target": "itemswapper:v2/colored_items/concrete"
-        },
-        {
-            "type": "link",
             "target": "itemswapper:v2/colored_items/wool"
         },
         {
             "type": "link",
-            "target": "itemswapper:v2/colored_items/concrete_slab"
+            "target": "itemswapper:v2/colored_items/wool_slab"
         },
         {
             "type": "link",
-            "target": "itemswapper:v2/colored_items/concrete_stairs"
-        },
-        {
-            "type": "link",
-            "target": "itemswapper:v2/colored_items/carpets"
+            "target": "itemswapper:v2/colored_items/wool_stairs"
         },
         {
             "type": "link",
             "target": "itemswapper:v2/colored_items/cushion"
+        },
+        {
+            "type": "link",
+            "target": "itemswapper:v2/colored_items/carpets"
         }
     ]
 }

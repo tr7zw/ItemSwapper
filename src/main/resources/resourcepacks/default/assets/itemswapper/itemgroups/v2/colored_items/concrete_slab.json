@@ -24,19 +24,11 @@
     "shortcuts": [
         {
             "type": "link",
-            "target": "itemswapper:v2/colored_items/terracotta"
-        },
-        {
-            "type": "link",
-            "target": "itemswapper:v2/colored_items/glazed_terracotta"
+            "target": "itemswapper:v2/colored_items/concrete"
         },
         {
             "type": "link",
             "target": "itemswapper:v2/colored_items/powder"
-        },
-        {
-            "type": "link",
-            "target": "itemswapper:v2/colored_items/concrete"
         },
         {
             "type": "link",
