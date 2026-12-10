@@ -30,11 +30,10 @@ public abstract class ItemSwapperUIAbstractInput extends AbstractScreen
 
     //? if >= 1.21.10 {
 
-    // Note: wtf, these numbers make no sense
     //? if >= 26.3 {
-    private final int BUTTON_LEFT = 1;
-    private final int BUTTON_RIGHT = 3;
-    private final int BUTTON_MIDDLE = 2;
+    private final int BUTTON_LEFT = com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT;
+    private final int BUTTON_RIGHT = com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_RIGHT;
+    private final int BUTTON_MIDDLE = com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_MIDDLE;
     //? } else {
     /*
     private final int BUTTON_LEFT = 0;
@@ -44,9 +43,10 @@ public abstract class ItemSwapperUIAbstractInput extends AbstractScreen
 
     @Override
     public boolean mouseClicked(net.minecraft.client.input.MouseButtonEvent mouseButtonEvent, boolean bl) {
-        if (mouseButtonEvent.buttonInfo().button() == BUTTON_LEFT) {
+        int button = mouseButtonEvent.buttonInfo().button();
+        if (button == BUTTON_LEFT) {
             ItemSwapperSharedMod.instance.getClientUiManager().onPrimaryClick(this, false);
-        } else if (mouseButtonEvent.buttonInfo().button() == BUTTON_RIGHT || mouseButtonEvent.buttonInfo().button() == BUTTON_MIDDLE) {
+        } else if (button == BUTTON_RIGHT || button == BUTTON_MIDDLE) {
             onSecondaryClick();
         }
         return true;

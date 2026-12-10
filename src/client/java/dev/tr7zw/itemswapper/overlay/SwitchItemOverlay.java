@@ -1,17 +1,18 @@
 package dev.tr7zw.itemswapper.overlay;
 
 import dev.tr7zw.itemswapper.*;
-import dev.tr7zw.itemswapper.api.client.*;
 import dev.tr7zw.itemswapper.compat.*;
 import dev.tr7zw.itemswapper.config.*;
-import dev.tr7zw.itemswapper.manager.*;
 import dev.tr7zw.itemswapper.manager.ItemGroupManager.*;
 import dev.tr7zw.itemswapper.manager.itemgroups.*;
 import dev.tr7zw.itemswapper.manager.shortcuts.*;
 import dev.tr7zw.itemswapper.overlay.logic.*;
-import dev.tr7zw.itemswapper.util.ColorUtil.*;
+import dev.tr7zw.itemswapper.packets.*;
+import dev.tr7zw.itemswapper.packets.clientbound.*;
+import dev.tr7zw.itemswapper.packets.serverbound.*;
 import dev.tr7zw.itemswapper.util.*;
 import dev.tr7zw.transition.config.*;
+import dev.tr7zw.transition.loader.networking.*;
 import dev.tr7zw.transition.mc.*;
 import dev.tr7zw.trender.gui.client.*;
 import lombok.*;
@@ -25,13 +26,14 @@ import static dev.tr7zw.transition.mc.GeneralUtil.*;
 public class SwitchItemOverlay extends ItemSwapperUIAbstractInput {
 
     private final Minecraft minecraft = Minecraft.getInstance();
-    private final ClientProviderManager providerManager = ItemSwapperSharedMod.instance.getClientProviderManager();
     private final GuiSelectionHandler selectionHandler = new GuiSelectionHandler();
     @Setter
     private int globalXOffset = 0;
     private int globalYOffset = 0;
     @Setter
     private boolean forceAvailable = false;
+    private int containerRequest;
+    private Item pendingContainerItem;
     @Setter
     private boolean hideCursor = false;
     @Setter
@@ -94,6 +96,7 @@ public class SwitchItemOverlay extends ItemSwapperUIAbstractInput {
     }
 
     public void openItemGroup(ItemGroup itemGroup) {
+        pendingContainerItem = null;
         selectionHandler.reset();
         lastPages.add(new ItemGroupPage(itemGroup));
         initShortcuts();
@@ -106,6 +109,7 @@ public class SwitchItemOverlay extends ItemSwapperUIAbstractInput {
     }
 
     public void openItemList(ItemList items) {
+        pendingContainerItem = null;
         selectionHandler.reset();
         lastPages.add(new ListPage(items));
         initShortcuts();
@@ -121,11 +125,12 @@ public class SwitchItemOverlay extends ItemSwapperUIAbstractInput {
         if (page instanceof NoPage || (!lastPages.isEmpty() && page.equals(lastPages.get(lastPages.size() - 1)))) {
             return false; // this exact page is already open
         }
+        pendingContainerItem = null;
         switch (page) {
         case ItemGroupPage(var gr) -> openItemGroup(gr);
         case ListPage list -> openItemList(list.items());
         case InventoryPage inv -> openInventory();
-        case ContainerPage(int id) -> openContainer(id);
+        case ContainerPage(int id) -> reopenContainer(id);
         case TexturePage(var color, var sideBase) -> openTexturePallete(color, sideBase);
         case NoPage noPage -> throw new RuntimeException("Unexpected value: " + page);
         }
@@ -137,6 +142,7 @@ public class SwitchItemOverlay extends ItemSwapperUIAbstractInput {
     }
 
     public void openInventory() {
+        pendingContainerItem = null;
         selectionHandler.reset();
         lastPages.add(new InventoryPage());
         initShortcuts();
@@ -151,26 +157,54 @@ public class SwitchItemOverlay extends ItemSwapperUIAbstractInput {
                 mainWidget.getWidgetArea().getMouseBoundsX() + ItemSwapperUI.slotSize, 0));
     }
 
-    public void openContainer(int slotId) {
-        // Check that this is valid
-        ItemStack item = InventoryUtil.getNonEquipmentItems(minecraft.player.getInventory()).get(slotId);
-        ContainerProvider provider = providerManager.getContainerProvider(item.getItem());
-        if (provider == null) {
-            // fallback, reset the UI and open the inventory
-            lastPages.clear();
+    public boolean requestContainer(Item item, int slot) {
+        // No server support means no reply. Open the palette instead of waiting.
+        if (configManager.getConfig().disableShulkers
+                || !ItemSwapperSharedMod.instance.getSessionSettings().isEnableShulkers()) {
+            return openPage(ItemSwapperMod.instance.getItemGroupManager().getNextPage(null, new ItemEntry(item, null),
+                    -1));
+        }
+        pendingContainerItem = item;
+        ClientNetworkUtil.sendPacket(new RequestContainerPayload(++containerRequest, slot));
+        return true;
+    }
+
+    private void reopenContainer(int slotId) {
+        List<ItemStack> items = InventoryUtil.getNonEquipmentItems(minecraft.player.getInventory());
+        if (slotId < 0 || slotId >= items.size() || items.get(slotId).isEmpty()) {
             openInventory();
             return;
         }
+        if (!requestContainer(items.get(slotId).getItem(), slotId)) {
+            openInventory();
+        }
+    }
+
+    public void handleContainerContent(ContainerContentPayload payload) {
+        if (payload.requestId() != containerRequest || pendingContainerItem == null) {
+            return;
+        }
+        Item item = pendingContainerItem;
+        pendingContainerItem = null;
+        if (payload.container() && !payload.items().isEmpty()) {
+            openRemoteContainer(payload.items());
+            return;
+        }
+        openPage(ItemSwapperMod.instance.getItemGroupManager().getNextPage(null, new ItemEntry(item, null), -1));
+    }
+
+    public void openRemoteContainer(List<RemoteItem> items) {
         selectionHandler.reset();
-        lastPages.add(new ContainerPage(slotId));
+        lastPages.add(new ContainerPage(items.get(0).slot()));
         initShortcuts();
-        ContainerWidget mainWidget = new ContainerWidget(0, 0, slotId);
+        ContainerWidget mainWidget = new ContainerWidget(0, 0, items);
         selectionHandler.addWidget(mainWidget);
         selectionHandler.addWidget(new ShortcutListWidget(null, shortcutList,
                 mainWidget.getWidgetArea().getMouseBoundsX() + ItemSwapperUI.slotSize, 0));
     }
 
-    public void openTexturePallete(UnpackedColor[] color, UnpackedColor sideBase) {
+    public void openTexturePallete(ColorUtil.UnpackedColor[] color, ColorUtil.UnpackedColor sideBase) {
+        pendingContainerItem = null;
         selectionHandler.reset();
         lastPages.add(new TexturePage(color, sideBase));
         initShortcuts();
