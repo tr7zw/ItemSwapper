@@ -21,5 +21,23 @@
         "minecraft:light_gray_bed",
         "minecraft:light_gray_harness",
         "minecraft:light_gray_cushion"
+    ],
+    "shortcuts": [
+        {
+            "type": "link",
+            "target": "itemswapper:v2/colors/black"
+        },
+        {
+            "type": "link",
+            "target": "itemswapper:v2/colors/gray"
+        },
+        {
+            "type": "link",
+            "target": "itemswapper:v2/colors/light_gray"
+        },
+        {
+            "type": "link",
+            "target": "itemswapper:v2/colors/white"
+        }
     ]
 }

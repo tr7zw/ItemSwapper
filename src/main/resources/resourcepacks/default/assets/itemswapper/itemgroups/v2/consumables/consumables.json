@@ -4,7 +4,7 @@
     "displayName": "text.itemswapper.palette.consumables.consumables",
     "icon": "minecraft:firework_rocket",
     "items": [
-        "totem_of_undying",
+        "minecraft:totem_of_undying",
         "minecraft:firework_rocket",
         "minecraft:wind_charge",
         "minecraft:enchanted_golden_apple",

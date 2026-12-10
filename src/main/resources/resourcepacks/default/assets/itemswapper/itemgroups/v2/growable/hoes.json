@@ -1,5 +1,6 @@
 {
     "type": "list",
+    "priority": 50,
     "displayName": "text.itemswapper.palette.growable.hoes",
     "disableAutoLink": true,
     "icon": "minecraft:iron_hoe",
@@ -10,5 +11,19 @@
         "minecraft:golden_hoe",
         "minecraft:stone_hoe",
         "minecraft:wooden_hoe"
+    ],
+    "shortcuts": [
+        {
+            "type": "link",
+            "target": "itemswapper:v2/growable/seeds"
+        },
+        {
+            "type": "link",
+            "target": "itemswapper:v2/growable/saplings"
+        },
+        {
+            "type": "link",
+            "target": "itemswapper:v2/growable/hoes"
+        }
     ]
 }

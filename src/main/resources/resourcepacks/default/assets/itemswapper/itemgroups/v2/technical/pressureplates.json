@@ -30,11 +30,11 @@
         },
         {
             "type": "link",
-            "target": "itemswapper:v2/wood/woodenbuttons"
+            "target": "itemswapper:v2/technical/buttons"
         },
         {
             "type": "link",
-            "target": "itemswapper:v2/wood/woodenpressureplates"
+            "target": "itemswapper:v2/technical/pressureplates"
         },
         {
             "type": "link",

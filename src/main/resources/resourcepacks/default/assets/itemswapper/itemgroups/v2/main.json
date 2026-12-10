@@ -140,7 +140,7 @@
         {
             "id": "minecraft:cooked_chicken",
             "name": "text.itemswapper.directory.food",
-            "link": "itemswapper:v2/foods/food",
+            "link": "itemswapper:v2/food/food",
             "actAsLink": true
         },
         {
