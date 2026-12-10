@@ -33,8 +33,8 @@ public final class RenderHelper {
     public static final int LAYERS_TOOLTIP = 3000;
     public static final int LAYERS_CURSOR = 4000;
     //? } else {
-    /*
-    public static final int LAYERS_BACKGROUND = 0;
+
+    /*public static final int LAYERS_BACKGROUND = 0;
     public static final int LAYERS_SELECTION = 1;
     public static final int LAYERS_ITEM = 2;
     public static final int LAYERS_TOOLTIP = 400;

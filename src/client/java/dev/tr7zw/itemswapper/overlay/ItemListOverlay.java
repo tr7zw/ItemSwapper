@@ -30,8 +30,8 @@ import net.minecraft.world.item.ItemStack;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 //? } else {
-/*
-import com.mojang.blaze3d.vertex.PoseStack;
+
+/*import com.mojang.blaze3d.vertex.PoseStack;
 *///? }
 
 public class ItemListOverlay extends ItemSwapperUIAbstractInput {

@@ -8,17 +8,26 @@ import dev.tr7zw.itemswapper.accessor.*;
 import dev.tr7zw.itemswapper.compat.*;
 import dev.tr7zw.itemswapper.config.*;
 import dev.tr7zw.itemswapper.manager.itemgroups.*;
+import dev.tr7zw.itemswapper.mixin.*;
 import dev.tr7zw.itemswapper.overlay.*;
 import dev.tr7zw.transition.config.*;
 import dev.tr7zw.transition.loader.*;
 import dev.tr7zw.transition.mc.*;
 import lombok.*;
+import net.fabricmc.fabric.api.client.screen.v1.*;
 import net.minecraft.*;
 import net.minecraft.client.*;
+import net.minecraft.client.multiplayer.*;
+import org.jetbrains.annotations.*;
 import net.minecraft.client.gui.screens.*;
+import net.minecraft.client.gui.screens.inventory.*;
 import net.minecraft.client.multiplayer.*;
 import net.minecraft.world.item.*;
 import org.jetbrains.annotations.*;
+//? if >= 26.4 {
+
+import net.minecraft.client.gui.components.inventory.*;
+//? }
 
 @RequiredArgsConstructor
 public class ClientUiManager {
@@ -53,6 +62,36 @@ public class ClientUiManager {
         ModLoaderUtil.createBasicKeybind(keybindStoreAway, () -> {
             ItemSwapperSharedMod.instance.getItemManager().sendEmptySlotPayload(
                     InventoryUtil.getSelectedId(InventoryUtil.getInventory(GeneralUtil.getPlayer())));
+        });
+        ScreenEvents.BEFORE_INIT.register((client, screen, width, height) -> {
+            //? if >= 1.21.10 {
+
+            ScreenKeyboardEvents.beforeKeyPress(screen).register((s, keyEvent) -> {
+                if (keybindStoreAway.matches(keyEvent)) {
+                    //? } else {
+                    /*ScreenKeyboardEvents.beforeKeyPress(screen).register((s, keyEvent, scanline, modifier) -> {
+                        if (keybindStoreAway.matches(keyEvent, scanline)) {
+                        *///? }
+                           // for now intentionally limited to only the inventory screen, no containers/creative etc
+                    if (screen instanceof InventoryScreen) {
+                        var uiSlot = ((AbstractContainerScreenAccessor) screen).itemswapper$getHoveredSlot();
+                        //? if >= 26.4 {
+
+                        if (uiSlot == null) {
+                            return;
+                        }
+                        var slot = uiSlot.slot();
+                        //? } else {
+                        /*var slot = uiSlot;
+                        *///? }
+                        if (slot != null && slot.hasItem()
+                                && slot.container == GeneralUtil.getPlayer().getInventory()) {
+                            ItemSwapperSharedMod.instance.getItemManager()
+                                    .sendEmptySlotPayload(slot.getContainerSlot());
+                        }
+                    }
+                }
+            });
         });
     }
 
@@ -244,7 +283,7 @@ public class ClientUiManager {
                 serverCache.getConfig().disableOnIp.add(server.ip);
             }
             serverCache.writeConfig();
-            ItemSwapperSharedMod.LOGGER.info("Add {} to cached ip-addresses", server.ip);
+            LOGGER.info("Add {} to cached ip-addresses", server.ip);
         }
         GeneralUtil.setScreen(null);
     }

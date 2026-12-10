@@ -52,8 +52,8 @@ public class ShulkerHelper {
 
             list.addAll(shulker.get(net.minecraft.core.component.DataComponents.CONTAINER).itemCopies().toList());
             //? } else if >= 26.1 {
-            /*
-            list.addAll(
+
+            /*list.addAll(
                     shulker.get(net.minecraft.core.component.DataComponents.CONTAINER).allItemsCopyStream().toList());
             *///? } else {
 

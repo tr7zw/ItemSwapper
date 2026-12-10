@@ -16,7 +16,8 @@
         "MinecraftMixin",
         "MouseHandlerMixin",
         "SmithingTemplateItemMixin",
-        "SpriteContentsMixin"
+        "SpriteContentsMixin",
+        "AbstractContainerScreenAccessor"
     ],
     "injectors": {
         "defaultRequire": 1

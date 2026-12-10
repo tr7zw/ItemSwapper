@@ -24,8 +24,8 @@ public class PlayerListMixin {
     public void placeNewPlayer(Connection connection, ServerPlayer serverPlayer,
             CommonListenerCookie commonListenerCookie, CallbackInfo ci) {
         //? } else {
-        /*
-            public void placeNewPlayer(Connection connection, ServerPlayer serverPlayer, CallbackInfo ci) {
+
+        /*public void placeNewPlayer(Connection connection, ServerPlayer serverPlayer, CallbackInfo ci) {
         *///? }
         ItemSwapperServerMod.INSTANCE.getPlayerManager().onJoin(serverPlayer);
     }

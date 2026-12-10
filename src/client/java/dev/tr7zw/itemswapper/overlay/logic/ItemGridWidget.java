@@ -61,8 +61,8 @@ public abstract class ItemGridWidget implements GuiWidget {
 
             /*graphics.blitSprite(WidgetUtil.HOTBAR_OFFHAND_LEFT_SPRITE, x, y, 29, 24, 29, 24, 256, 256);
             *///? } else {
-            /*
-            graphics.blit(WidgetUtil.WIDGETS_LOCATION, x, y, 24, 22, 29, 24, 256, 256);
+
+            /*graphics.blit(WidgetUtil.WIDGETS_LOCATION, x, y, 24, 22, 29, 24, 256, 256);
             *///? }
         }
         GuiSlot guiSlot = getSlots().get(listId);

@@ -13,8 +13,8 @@ import dev.tr7zw.itemswapper.overlay.ItemListOverlay;
 import dev.tr7zw.itemswapper.overlay.ItemSwapperUIAbstractInput;
 import dev.tr7zw.itemswapper.overlay.SwitchItemOverlay;
 //? if = 1.20.2 || < 1.20.0 {
-/*
-import dev.isxander.controlify.controller.Controller;
+
+/*import dev.isxander.controlify.controller.Controller;
 *///? } else {
 
 import dev.isxander.controlify.controller.ControllerEntity;
@@ -45,8 +45,8 @@ public class ControlifyItemswapperEntrypoint implements ControlifyEntrypoint {
         ScreenProcessorProvider.registerProvider(ItemListOverlay.class, ItemSwapperControlifyProcessor::new);
     }
     *///? } else if < 1.20.10 {
-    /*
-    @Override
+
+    /*@Override
     public void onControlifyPreInit(ControlifyApi arg0) {
         ControlifySupport.getInstance().init();
         ScreenProcessorProvider.REGISTRY.register(SwitchItemOverlay.class, ItemSwapperControlifyProcessor::new);
@@ -74,8 +74,8 @@ public class ControlifyItemswapperEntrypoint implements ControlifyEntrypoint {
         @Override
         // why does 1.20.2 not have the 2.0 update?
         //? if = 1.20.2 || < 1.20.0 {
-        /*
-        protected void handleScreenVMouse(Controller<?, ?> controller, VirtualMouseHandler vmouse) {
+
+        /*protected void handleScreenVMouse(Controller<?, ?> controller, VirtualMouseHandler vmouse) {
             *///? } else {
 
         protected void handleScreenVMouse(ControllerEntity controller, VirtualMouseHandler vmouse) {

@@ -18,8 +18,8 @@ import eu.midnightdust.midnightcontrols.client.controller.PressAction;
 
 import eu.midnightdust.midnightcontrols.client.enums.ButtonState;
 //? } else {
-/^
-import eu.midnightdust.midnightcontrols.client.ButtonState;
+
+/^import eu.midnightdust.midnightcontrols.client.ButtonState;
 ^///? }
 import net.minecraft.client.Minecraft;
 

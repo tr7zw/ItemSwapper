@@ -67,8 +67,8 @@ public class KeyboardHandlerMixin {
 
             boolean bl2 = InputConstants.isKeyDown(60);
             //? } else if >= 1.21.10 {
-            /*
-            boolean bl2 = InputConstants.isKeyDown(Minecraft.getInstance().getWindow(), 292);
+
+            /*boolean bl2 = InputConstants.isKeyDown(Minecraft.getInstance().getWindow(), 292);
             *///? } else {
 
             /*boolean bl2 = InputConstants.isKeyDown(Minecraft.getInstance().getWindow().getWindow(), 292);

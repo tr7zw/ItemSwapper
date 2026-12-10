@@ -35,8 +35,8 @@ public abstract class ItemSwapperUIAbstractInput extends AbstractScreen
     private final int BUTTON_RIGHT = com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_RIGHT;
     private final int BUTTON_MIDDLE = com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_MIDDLE;
     //? } else {
-    /*
-    private final int BUTTON_LEFT = 0;
+
+    /*private final int BUTTON_LEFT = 0;
     private final int BUTTON_RIGHT = 1;
     private final int BUTTON_MIDDLE = 2;
      *///? }
@@ -88,8 +88,8 @@ public abstract class ItemSwapperUIAbstractInput extends AbstractScreen
         return true;
     }
     //? } else {
-    /*
-    @Override
+
+    /*@Override
     public boolean mouseScrolled(double d, double e, double f) {
         onScroll(f);
         return true;
